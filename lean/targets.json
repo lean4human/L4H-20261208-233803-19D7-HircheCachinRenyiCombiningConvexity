@@ -9,5 +9,33 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-233803-19D7-HircheCachinRenyiCombiningConvexity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For the scalar combining function\n$$G_\\alpha(x,y)=h_\\alpha\\bigl(h_\\alpha^{-1}(x)\\ast h_\\alpha^{-1}(y)\\bigr),$$\nprove that there exists a real order threshold $1<\\widehat\\alpha<1.3863$ such that both assertions hold.\n\n- For every real $0<\\alpha<\\widehat\\alpha$ and every fixed $y\\in[0,\\log 2]$, the function $x\\mapsto G_\\alpha(x,y)$ is convex on $[0,\\log 2]$.\n- For every real $\\alpha\\ge 2$ and every fixed $y\\in[0,\\log 2]$, the function $x\\mapsto G_\\alpha(x,y)$ is concave on $[0,\\log 2]$.\n\nBy symmetry these properties hold in each variable separately.",
+          "title": "Hirche's Conjecture IV.18 on Cachin Rényi information combining",
+          "value": "Separate curvature of the binary combining function supplies the scalar hypotheses of Hirche’s BSC and BEC bounds for Cachin conditional Rényi entropy, thereby identifying regimes where binary symmetric and binary erasure channels attain the corresponding extremal bounds."
+        },
+        "zh": {
+          "statement": "对标量合并函数\n$$G_\\alpha(x,y)=h_\\alpha\\bigl(h_\\alpha^{-1}(x)\\ast h_\\alpha^{-1}(y)\\bigr),$$\n证明存在实数阶数阈值 $1<\\widehat\\alpha<1.3863$，使以下两条同时成立。\n\n- 对每个实数 $0<\\alpha<\\widehat\\alpha$ 及每个固定的 $y\\in[0,\\log 2]$，函数 $x\\mapsto G_\\alpha(x,y)$ 在 $[0,\\log 2]$ 上为凸函数。\n- 对每个实数 $\\alpha\\ge 2$ 及每个固定的 $y\\in[0,\\log 2]$，函数 $x\\mapsto G_\\alpha(x,y)$ 在 $[0,\\log 2]$ 上为凹函数。\n\n由对称性，这些性质对两个变量分别成立。",
+          "title": "Hirche 关于 Cachin Rényi 信息合并的猜想 IV.18",
+          "value": "二元合并函数的分别凸性或凹性为 Hirche 的 Cachin 条件 Rényi 熵 BSC 与 BEC 界提供所需的标量条件，从而确定由二元对称信道和二元擦除信道达到相应最优界的阶数范围。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Christoph Hirche"
+        ],
+        "locator": "arXiv:2004.14408v1, §IV-D, Conjecture IV.18, Eq. (88), printed and PDF p. 10. Eq. (78) and Theorems IV.14–15 on pp. 9–10 specify the combining function and separate convexity/concavity. Eqs. (4), (8), (9), (14) on p. 2 specify the binary convolution, entropy, and Shannon limit.",
+        "path": "README.md",
+        "prior_credit": "Hirche gives conditional BSC/BEC bounds in Theorems IV.14–15 and numerical evidence of failure of both curvature properties in Lemma IV.16 and Remark IV.17. The order-one case is classical Mrs. Gerber's lemma (Wyner and Ziv, 1973, cited in Section II). The entire existential conjecture is proved in the fixed TrureTuring Lean declaration D5.S3.Entropy.RenyiCombining.HircheCachinCombiningConcavity.result at 28ebd83de70cc263bb273b1f5140cffafc25301c, with witness 5/4.",
+        "revision": "ac0ba7abae42e161a7fb6ef34627fe54e398ad8c",
+        "sha256": "ff71d7ead8d4aac153eb992f9d77ee18c61541d78ad1fac1f3ff604855c4d1d6"
+      },
+      "state": "preparing",
+      "target_digest": "387065bb19d625b30f3d9f56b142e1f9a57a7fbccddc80d720b7fd17c0b4bd56"
+    }
+  }
 }
