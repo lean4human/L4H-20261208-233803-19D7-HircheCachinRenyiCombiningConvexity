@@ -24,6 +24,30 @@
           "value": "二元合并函数的分别凸性或凹性为 Hirche 的 Cachin 条件 Rényi 熵 BSC 与 BEC 界提供所需的标量条件，从而确定由二元对称信道和二元擦除信道达到相应最优界的阶数范围。"
         }
       },
+      "review": {
+        "boundary_cases": "Both entropy endpoints belong to both coordinates' domains. The threshold bounds and the comparison alpha < alphaHat are strict. The concave range includes alpha = 2. The alpha = 1 value is explicitly defined by the natural-log Shannon formula.",
+        "correspondence": {
+          "conclusion": "ConvexOn and ConcaveOn give the weak two-point inequalities for each fixed second entropy coordinate. Commutativity of binary convolution gives the corresponding property in the other coordinate, as required by Theorems IV.14–15.",
+          "correspondence": "The frozen English statement and its Chinese translation preserve the order quantifiers, the shared existential threshold and both curvature directions. Eq. (78), Eq. (88), and the definitions in §§II–III give the displayed Lean function and domain.",
+          "definitions": "Eqs. (8)–(9) give the binary entropy and combining operation. The order-one value is Real.binEntropy by the Shannon limit in Eq. (14). The binary convolution is p(1-q)+(1-p)q as in §II. Function.invFunOn restricts the inverse to the increasing probability branch [0,1/2].",
+          "hypotheses": "The threshold and all orders are real. The convex clause assumes 0 < alpha < alphaHat and the concave clause assumes 2 ≤ alpha. Both the fixed and the varying entropy coordinates belong to [0, log 2]. The order-one case is present in the convex range.",
+          "reviewer": "site-review-X-VrbueEg7JbF5j7g7T7LEgLoYGWkTlBXM3ad5ODKDY",
+          "scope": "The complete existential Cachin conjecture is credited to Hirche. Section IV-A's Conjecture IV.6 studies the Arimoto power coordinate. Remark IV.17 and §VI discuss further order ranges and bounds. The TrureTuring theorem credits the separate formal resolution of IV.18 with witness 5/4.",
+          "source_statement": "Christoph Hirche is the sole author of arXiv:2004.14408v1 (29 April 2020). Conjecture IV.18 in §IV-D, p. 10, Eq. (88), asserts a threshold strictly between 1 and 1.3863 and gives both curvature ranges for the function in Eq. (78)."
+        },
+        "dependencies": "The frozen target uses Mathlib's real powers, logarithm, binary Shannon entropy, inverse-on-a-set and ConvexOn/ConcaveOn. It has no curvature hypothesis. Theorems IV.14–15 specify the interpretation of curvature in this section.",
+        "domains": "The threshold and all orders are real. The convex clause assumes 0 < alpha < alphaHat and the concave clause assumes 2 ≤ alpha. Both the fixed and the varying entropy coordinates belong to [0, log 2]. The order-one case is present in the convex range.",
+        "evidence": {
+          "audit_sha256": "651d76864974c3ae699a94096d43fac9703159a998c7f6f9fd3cee15b593691d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "14bf8ccd708431bb911c934b4a912245b4627beba408cfafd048ce7113c5f7d8"
+        },
+        "nonvacuity": "The entropy interval has positive length because log 2 > 0. For every positive order, binary entropy is continuous and strictly increasing on [0,1/2] with endpoint values 0 and log 2. The fixed source verifies the inverse specification. The threshold interval contains 5/4 and the large-order range contains 2.",
+        "preparer": "site-publication-ac0ba7abae42e161a7fb6ef34627fe54e398ad8c",
+        "reviewer": "site-review-X-VrbueEg7JbF5j7g7T7LEgLoYGWkTlBXM3ad5ODKDY",
+        "source_sha256": "ff71d7ead8d4aac153eb992f9d77ee18c61541d78ad1fac1f3ff604855c4d1d6",
+        "target_digest": "387065bb19d625b30f3d9f56b142e1f9a57a7fbccddc80d720b7fd17c0b4bd56"
+      },
       "source": {
         "authors": [
           "Christoph Hirche"
@@ -34,7 +58,7 @@
         "revision": "ac0ba7abae42e161a7fb6ef34627fe54e398ad8c",
         "sha256": "ff71d7ead8d4aac153eb992f9d77ee18c61541d78ad1fac1f3ff604855c4d1d6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "387065bb19d625b30f3d9f56b142e1f9a57a7fbccddc80d720b7fd17c0b4bd56"
     }
   }
