@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The inverse takes both entropy endpoints in the designated probability branch. The Shannon formula at alpha = 1 uses 0 log 0 = 0.",
+      "clause": "combining-function",
+      "conclusion": "The target takes each entropy inverse, convolves the two probabilities, and applies binary entropy, exactly as in Eq. (78) and Eq. (88).",
+      "definitions": "Eqs. (8)–(9) give the binary entropy and combining operation. The order-one value is Real.binEntropy by the Shannon limit in Eq. (14). The binary convolution is p(1-q)+(1-p)q as in §II. Function.invFunOn restricts the inverse to the increasing probability branch [0,1/2].",
+      "dependencies": "The frozen target uses Mathlib's real powers, logarithm, binary Shannon entropy, inverse-on-a-set and ConvexOn/ConcaveOn. It has no curvature hypothesis. Theorems IV.14–15 specify the interpretation of curvature in this section.",
+      "hypotheses": "The threshold and all orders are real. The convex clause assumes 0 < alpha < alphaHat and the concave clause assumes 2 ≤ alpha. Both the fixed and the varying entropy coordinates belong to [0, log 2]. The order-one case is present in the convex range.",
+      "nonvacuity": "The entropy interval has positive length because log 2 > 0. For every positive order, binary entropy is continuous and strictly increasing on [0,1/2] with endpoint values 0 and log 2. The fixed source verifies the inverse specification. The threshold interval contains 5/4 and the large-order range contains 2.",
+      "quantifiers": "The same function is used for all orders and both curvature clauses.",
+      "scope_and_credit": "The complete existential Cachin conjecture is credited to Hirche. Section IV-A's Conjecture IV.6 studies the Arimoto power coordinate. Remark IV.17 and §VI discuss further order ranges and bounds. The TrureTuring theorem credits the separate formal resolution of IV.18 with witness 5/4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both threshold endpoints are excluded. The independent solution supplies 5/4.",
+      "clause": "existential-threshold",
+      "conclusion": "The two strict bounds on alphaHat are conjoined with both curvature clauses. The rational 13863/10000 has the exact decimal value 1.3863.",
+      "definitions": "Eqs. (8)–(9) give the binary entropy and combining operation. The order-one value is Real.binEntropy by the Shannon limit in Eq. (14). The binary convolution is p(1-q)+(1-p)q as in §II. Function.invFunOn restricts the inverse to the increasing probability branch [0,1/2].",
+      "dependencies": "The frozen target uses Mathlib's real powers, logarithm, binary Shannon entropy, inverse-on-a-set and ConvexOn/ConcaveOn. It has no curvature hypothesis. Theorems IV.14–15 specify the interpretation of curvature in this section.",
+      "hypotheses": "The threshold and all orders are real. The convex clause assumes 0 < alpha < alphaHat and the concave clause assumes 2 ≤ alpha. Both the fixed and the varying entropy coordinates belong to [0, log 2]. The order-one case is present in the convex range.",
+      "nonvacuity": "The entropy interval has positive length because log 2 > 0. For every positive order, binary entropy is continuous and strictly increasing on [0,1/2] with endpoint values 0 and log 2. The fixed source verifies the inverse specification. The threshold interval contains 5/4 and the large-order range contains 2.",
+      "quantifiers": "A single real alphaHat is existentially quantified before the two curvature clauses.",
+      "scope_and_credit": "The complete existential Cachin conjecture is credited to Hirche. Section IV-A's Conjecture IV.6 studies the Arimoto power coordinate. Remark IV.17 and §VI discuss further order ranges and bounds. The TrureTuring theorem credits the separate formal resolution of IV.18 with witness 5/4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order 1 is included. Zero and alphaHat are excluded as orders. Each entropy coordinate can equal 0 or log 2.",
+      "clause": "separate-convexity",
+      "conclusion": "The first clause states the full separate convexity inequality of Eq. (88). ConvexOn and ConcaveOn give the weak two-point inequalities for each fixed second entropy coordinate. Commutativity of binary convolution gives the corresponding property in the other coordinate, as required by Theorems IV.14–15.",
+      "definitions": "Eqs. (8)–(9) give the binary entropy and combining operation. The order-one value is Real.binEntropy by the Shannon limit in Eq. (14). The binary convolution is p(1-q)+(1-p)q as in §II. Function.invFunOn restricts the inverse to the increasing probability branch [0,1/2].",
+      "dependencies": "The frozen target uses Mathlib's real powers, logarithm, binary Shannon entropy, inverse-on-a-set and ConvexOn/ConcaveOn. It has no curvature hypothesis. Theorems IV.14–15 specify the interpretation of curvature in this section.",
+      "hypotheses": "The threshold and all orders are real. The convex clause assumes 0 < alpha < alphaHat and the concave clause assumes 2 ≤ alpha. Both the fixed and the varying entropy coordinates belong to [0, log 2]. The order-one case is present in the convex range.",
+      "nonvacuity": "The entropy interval has positive length because log 2 > 0. For every positive order, binary entropy is continuous and strictly increasing on [0,1/2] with endpoint values 0 and log 2. The fixed source verifies the inverse specification. The threshold interval contains 5/4 and the large-order range contains 2.",
+      "quantifiers": "For each real alpha in the strict positive range below alphaHat, the property holds for every fixed y in the entropy interval and all convex combinations in the x interval.",
+      "scope_and_credit": "The complete existential Cachin conjecture is credited to Hirche. Section IV-A's Conjecture IV.6 studies the Arimoto power coordinate. Remark IV.17 and §VI discuss further order ranges and bounds. The TrureTuring theorem credits the separate formal resolution of IV.18 with witness 5/4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order 2 is included and the range is unbounded above in the reals. Both entropy endpoints are included in each coordinate.",
+      "clause": "separate-concavity",
+      "conclusion": "The second clause states the full separate concavity inequality of Eq. (88). ConvexOn and ConcaveOn give the weak two-point inequalities for each fixed second entropy coordinate. Commutativity of binary convolution gives the corresponding property in the other coordinate, as required by Theorems IV.14–15.",
+      "definitions": "Eqs. (8)–(9) give the binary entropy and combining operation. The order-one value is Real.binEntropy by the Shannon limit in Eq. (14). The binary convolution is p(1-q)+(1-p)q as in §II. Function.invFunOn restricts the inverse to the increasing probability branch [0,1/2].",
+      "dependencies": "The frozen target uses Mathlib's real powers, logarithm, binary Shannon entropy, inverse-on-a-set and ConvexOn/ConcaveOn. It has no curvature hypothesis. Theorems IV.14–15 specify the interpretation of curvature in this section.",
+      "hypotheses": "The threshold and all orders are real. The convex clause assumes 0 < alpha < alphaHat and the concave clause assumes 2 ≤ alpha. Both the fixed and the varying entropy coordinates belong to [0, log 2]. The order-one case is present in the convex range.",
+      "nonvacuity": "The entropy interval has positive length because log 2 > 0. For every positive order, binary entropy is continuous and strictly increasing on [0,1/2] with endpoint values 0 and log 2. The fixed source verifies the inverse specification. The threshold interval contains 5/4 and the large-order range contains 2.",
+      "quantifiers": "For each real alpha at least 2, the property holds for every fixed y in the entropy interval and all convex combinations in the x interval.",
+      "scope_and_credit": "The complete existential Cachin conjecture is credited to Hirche. Section IV-A's Conjecture IV.6 studies the Arimoto power coordinate. Remark IV.17 and §VI discuss further order ranges and bounds. The TrureTuring theorem credits the separate formal resolution of IV.18 with witness 5/4.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "14bf8ccd708431bb911c934b4a912245b4627beba408cfafd048ce7113c5f7d8",
+  "repository": "lean4human/L4H-20261208-233803-19D7-HircheCachinRenyiCombiningConvexity",
+  "reviewer_operation": "site-review-X-VrbueEg7JbF5j7g7T7LEgLoYGWkTlBXM3ad5ODKDY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Christoph Hirche is the sole author of arXiv:2004.14408v1 (29 April 2020). Conjecture IV.18 in §IV-D, p. 10, Eq. (88), asserts a threshold strictly between 1 and 1.3863 and gives both curvature ranges for the function in Eq. (78). Eq. (78) supplies the scalar function. Theorems IV.14–15 state the separate variable convention. Eqs. (8)–(9), (13) and (14) distinguish the binary Rényi entropy used in the function, the Cachin conditional variant that motivates it and the Shannon extension. Section II supplies binary convolution. The closed image of the increasing inverse branch is the full entropy-coordinate domain. The frozen target includes every quantifier, both curvature conditions and their shared threshold inequalities. Symmetry supplies the identical condition with the other coordinate fixed.",
+  "source_digest": "ff71d7ead8d4aac153eb992f9d77ee18c61541d78ad1fac1f3ff604855c4d1d6",
+  "target_id": "proposition"
+}

@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$$G_\\alpha(x,y)=h_\\alpha\\bigl(h_\\alpha^{-1}(x)\\ast h_\\alpha^{-1}(y)\\bigr),$$",
+      "id": "combining-function",
+      "lean_fragment": "cachinBinaryEntropy α\n    (cachinBinaryConvolution (cachinEntropyInverse α x) (cachinEntropyInverse α y))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "prove that there exists a real order threshold $1<\\widehat\\alpha<1.3863$ such that both assertions hold.",
+      "id": "existential-threshold",
+      "lean_fragment": "∃ αhat : ℝ, 1 < αhat ∧ αhat < (13863 : ℝ) / 10000",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every real $0<\\alpha<\\widehat\\alpha$ and every fixed $y\\in[0,\\log 2]$, the function $x\\mapsto G_\\alpha(x,y)$ is convex on $[0,\\log 2]$.",
+      "id": "separate-convexity",
+      "lean_fragment": "(∀ α : ℝ, 0 < α → α < αhat → ∀ y ∈ Icc 0 (Real.log 2),\n      ConvexOn ℝ (Icc 0 (Real.log 2)) (fun x => cachinCombining α x y))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every real $\\alpha\\ge 2$ and every fixed $y\\in[0,\\log 2]$, the function $x\\mapsto G_\\alpha(x,y)$ is concave on $[0,\\log 2]$.",
+      "id": "separate-concavity",
+      "lean_fragment": "(∀ α : ℝ, 2 ≤ α → ∀ y ∈ Icc 0 (Real.log 2),\n      ConcaveOn ℝ (Icc 0 (Real.log 2)) (fun x => cachinCombining α x y))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ac0ba7abae42e161a7fb6ef34627fe54e398ad8c",
+  "reading": {
+    "en": {
+      "contribution": "The target captures both order ranges of Conjecture IV.18 with real orders, the Shannon extension, and the full entropy interval.",
+      "credit": "Christoph Hirche proposed Conjecture IV.18 in 2020. The order-one case uses binary Shannon entropy, as in Wyner and Ziv’s classical result. TrureTuring supplies the formal proof with witness 5/4.",
+      "motivation": "The curvature of the binary combining function supplies the hypotheses for Hirche’s sharp Cachin conditional Rényi entropy bounds.",
+      "statement": "For the scalar combining function\n$$G_\\alpha(x,y)=h_\\alpha\\bigl(h_\\alpha^{-1}(x)\\ast h_\\alpha^{-1}(y)\\bigr),$$\nprove that there exists a real order threshold $1<\\widehat\\alpha<1.3863$ such that both assertions hold.\n\n- For every real $0<\\alpha<\\widehat\\alpha$ and every fixed $y\\in[0,\\log 2]$, the function $x\\mapsto G_\\alpha(x,y)$ is convex on $[0,\\log 2]$.\n- For every real $\\alpha\\ge 2$ and every fixed $y\\in[0,\\log 2]$, the function $x\\mapsto G_\\alpha(x,y)$ is concave on $[0,\\log 2]$.\n\nBy symmetry these properties hold in each variable separately.",
+      "title": "Hirche's Conjecture IV.18 on Cachin Rényi information combining"
+    },
+    "zh": {
+      "contribution": "形式目标保留猜想 IV.18 的两段实数阶数范围、Shannon 阶延拓以及完整闭熵区间。",
+      "credit": "Christoph Hirche 于 2020 年提出猜想 IV.18。阶数为一时对应 Wyner 和 Ziv 的经典结果。TrureTuring 的形式化证明给出阈值见证 5/4。",
+      "motivation": "二元合并函数的分别凸凹性为 Hirche 关于 Cachin 条件 Rényi 熵的最优信息合并界提供假设。",
+      "statement": "对标量合并函数\n$$G_\\alpha(x,y)=h_\\alpha\\bigl(h_\\alpha^{-1}(x)\\ast h_\\alpha^{-1}(y)\\bigr),$$\n证明存在实数阶数阈值 $1<\\widehat\\alpha<1.3863$，使以下两条同时成立。\n\n- 对每个实数 $0<\\alpha<\\widehat\\alpha$ 及每个固定的 $y\\in[0,\\log 2]$，函数 $x\\mapsto G_\\alpha(x,y)$ 在 $[0,\\log 2]$ 上为凸函数。\n- 对每个实数 $\\alpha\\ge 2$ 及每个固定的 $y\\in[0,\\log 2]$，函数 $x\\mapsto G_\\alpha(x,y)$ 在 $[0,\\log 2]$ 上为凹函数。\n\n由对称性，这些性质对两个变量分别成立。",
+      "title": "Hirche 关于 Cachin Rényi 信息合并的猜想 IV.18"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-233803-19D7-HircheCachinRenyiCombiningConvexity",
+  "review_scope": {
+    "boundary_cases": "Both entropy endpoints belong to both coordinates' domains. The threshold bounds and the comparison alpha < alphaHat are strict. The concave range includes alpha = 2. The alpha = 1 value is explicitly defined by the natural-log Shannon formula.",
+    "correspondence": {
+      "conclusion": "ConvexOn and ConcaveOn give the weak two-point inequalities for each fixed second entropy coordinate. Commutativity of binary convolution gives the corresponding property in the other coordinate, as required by Theorems IV.14–15.",
+      "correspondence": "The frozen English statement and its Chinese translation preserve the order quantifiers, the shared existential threshold and both curvature directions. Eq. (78), Eq. (88), and the definitions in §§II–III give the displayed Lean function and domain.",
+      "definitions": "Eqs. (8)–(9) give the binary entropy and combining operation. The order-one value is Real.binEntropy by the Shannon limit in Eq. (14). The binary convolution is p(1-q)+(1-p)q as in §II. Function.invFunOn restricts the inverse to the increasing probability branch [0,1/2].",
+      "hypotheses": "The threshold and all orders are real. The convex clause assumes 0 < alpha < alphaHat and the concave clause assumes 2 ≤ alpha. Both the fixed and the varying entropy coordinates belong to [0, log 2]. The order-one case is present in the convex range.",
+      "reviewer": "site-review-X-VrbueEg7JbF5j7g7T7LEgLoYGWkTlBXM3ad5ODKDY",
+      "scope": "The complete existential Cachin conjecture is credited to Hirche. Section IV-A's Conjecture IV.6 studies the Arimoto power coordinate. Remark IV.17 and §VI discuss further order ranges and bounds. The TrureTuring theorem credits the separate formal resolution of IV.18 with witness 5/4.",
+      "source_statement": "Christoph Hirche is the sole author of arXiv:2004.14408v1 (29 April 2020). Conjecture IV.18 in §IV-D, p. 10, Eq. (88), asserts a threshold strictly between 1 and 1.3863 and gives both curvature ranges for the function in Eq. (78)."
+    },
+    "dependencies": "The frozen target uses Mathlib's real powers, logarithm, binary Shannon entropy, inverse-on-a-set and ConvexOn/ConcaveOn. It has no curvature hypothesis. Theorems IV.14–15 specify the interpretation of curvature in this section.",
+    "domains": "The threshold and all orders are real. The convex clause assumes 0 < alpha < alphaHat and the concave clause assumes 2 ≤ alpha. Both the fixed and the varying entropy coordinates belong to [0, log 2]. The order-one case is present in the convex range.",
+    "nonvacuity": "The entropy interval has positive length because log 2 > 0. For every positive order, binary entropy is continuous and strictly increasing on [0,1/2] with endpoint values 0 and log 2. The fixed source verifies the inverse specification. The threshold interval contains 5/4 and the large-order range contains 2.",
+    "preparer": "site-publication-ac0ba7abae42e161a7fb6ef34627fe54e398ad8c",
+    "reviewer": "site-review-X-VrbueEg7JbF5j7g7T7LEgLoYGWkTlBXM3ad5ODKDY",
+    "source_sha256": "ff71d7ead8d4aac153eb992f9d77ee18c61541d78ad1fac1f3ff604855c4d1d6",
+    "target_digest": "387065bb19d625b30f3d9f56b142e1f9a57a7fbccddc80d720b7fd17c0b4bd56"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Christoph Hirche"
+    ],
+    "locator": "arXiv:2004.14408v1, §IV-D, Conjecture IV.18, Eq. (88), printed and PDF p. 10. Eq. (78) and Theorems IV.14–15 on pp. 9–10 specify the combining function and separate convexity/concavity. Eqs. (4), (8), (9), (14) on p. 2 specify the binary convolution, entropy, and Shannon limit.",
+    "path": "README.md",
+    "prior_credit": "Hirche gives conditional BSC/BEC bounds in Theorems IV.14–15 and numerical evidence of failure of both curvature properties in Lemma IV.16 and Remark IV.17. The order-one case is classical Mrs. Gerber's lemma (Wyner and Ziv, 1973, cited in Section II). The entire existential conjecture is proved in the fixed TrureTuring Lean declaration D5.S3.Entropy.RenyiCombining.HircheCachinCombiningConcavity.result at 28ebd83de70cc263bb273b1f5140cffafc25301c, with witness 5/4.",
+    "revision": "ac0ba7abae42e161a7fb6ef34627fe54e398ad8c",
+    "sha256": "ff71d7ead8d4aac153eb992f9d77ee18c61541d78ad1fac1f3ff604855c4d1d6"
+  },
+  "source_digest": "ff71d7ead8d4aac153eb992f9d77ee18c61541d78ad1fac1f3ff604855c4d1d6",
+  "sources": {
+    "README.md": {
+      "sha256": "ff71d7ead8d4aac153eb992f9d77ee18c61541d78ad1fac1f3ff604855c4d1d6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.BinaryEntropy\nimport Mathlib.Analysis.SpecialFunctions.Pow.Real\nimport Mathlib.Analysis.Convex.Function\nimport Mathlib.Logic.Function.Basic\n\nopen Set\n\n/-- Binary Rényi entropy, continuously extended to the Shannon order. -/\nnoncomputable def cachinBinaryEntropy (α p : ℝ) : ℝ :=\n  if α = 1 then Real.binEntropy p\n  else (1 / (1 - α)) * Real.log (p ^ α + (1 - p) ^ α)\n\n/-- The inverse of binary Rényi entropy on the probability branch [0, 1/2]. -/\nnoncomputable def cachinEntropyInverse (α : ℝ) : ℝ → ℝ :=\n  Function.invFunOn (cachinBinaryEntropy α) (Icc 0 (1 / 2))\n\n/-- The convolution of two independent binary variables. -/\ndef cachinBinaryConvolution (p q : ℝ) : ℝ :=\n  p * (1 - q) + (1 - p) * q\n\n/-- The scalar function associated with Cachin's conditional Rényi entropy. -/\nnoncomputable def cachinCombining (α x y : ℝ) : ℝ :=\n  cachinBinaryEntropy α\n    (cachinBinaryConvolution (cachinEntropyInverse α x) (cachinEntropyInverse α y))\n\n/-- Hirche's Conjecture IV.18, including both ranges of real Rényi orders. -/\ndef wishpool_target_prop : Prop :=\n  ∃ αhat : ℝ, 1 < αhat ∧ αhat < (13863 : ℝ) / 10000 ∧\n    (∀ α : ℝ, 0 < α → α < αhat → ∀ y ∈ Icc 0 (Real.log 2),\n      ConvexOn ℝ (Icc 0 (Real.log 2)) (fun x => cachinCombining α x y)) ∧\n    (∀ α : ℝ, 2 ≤ α → ∀ y ∈ Icc 0 (Real.log 2),\n      ConcaveOn ℝ (Icc 0 (Real.log 2)) (fun x => cachinCombining α x y))\n",
+    "state": "preparing",
+    "target_digest": "387065bb19d625b30f3d9f56b142e1f9a57a7fbccddc80d720b7fd17c0b4bd56"
+  },
+  "target_id": "proposition"
+}
